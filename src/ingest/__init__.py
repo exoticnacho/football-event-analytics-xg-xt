@@ -1,0 +1,1 @@
+"""Loader StatsBomb JSON -> PostgreSQL."""

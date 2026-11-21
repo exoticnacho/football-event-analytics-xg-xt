@@ -1,0 +1,16 @@
+# Versi akan dipin setelah instalasi pertama berhasil (pip freeze).
+# Tidak perlu PyTorch / CUDA untuk project ini.
+pandas
+numpy
+statsbombpy
+sqlalchemy
+psycopg2-binary
+python-dotenv
+scikit-learn
+lightgbm
+matplotlib
+fastapi
+uvicorn[standard]
+streamlit
+mlflow
+pytest
