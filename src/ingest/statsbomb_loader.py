@@ -136,7 +136,35 @@ def upsert_match(cur, match: dict) -> None:
     )
 
 
-def load_lineups(cur, match_id: int, lineups: list[dict]) -> int:
+def _clock_to_seconds(clock: str | None) -> int | None:
+    if not clock:
+        return None
+    minute, second = clock.split(":")
+    return int(minute) * 60 + int(second)
+
+
+def minutes_played(positions: list[dict], match_end_minute: int) -> int:
+    """Menit bermain dari spell posisi.
+
+    Memakai waktu masuk spell pertama dan waktu keluar spell terakhir.
+    Penjumlahan durasi per spell tidak dipakai karena pada laga perpanjangan
+    waktu sebagian `to` memakai jam per periode (mis. "28:11"), sehingga
+    penjumlahan bisa menghasilkan > 120 menit.
+    """
+    if not positions:
+        return 0
+
+    first = _clock_to_seconds(positions[0].get("from")) or 0
+    last = _clock_to_seconds(positions[-1].get("to"))
+    if last is None or last < first:
+        last = match_end_minute * 60
+
+    return max(0, round((last - first) / 60))
+
+
+def load_lineups(
+    cur, match_id: int, lineups: list[dict], match_end_minute: int = 90
+) -> int:
     count = 0
     for team in lineups:
         upsert_team(cur, team["team_id"], team["team_name"])
@@ -152,12 +180,14 @@ def load_lineups(cur, match_id: int, lineups: list[dict]) -> int:
             position = positions[0].get("position") if positions else None
             cur.execute(
                 """
-                INSERT INTO lineups (match_id, team_id, player_id, shirt_number, position)
-                VALUES (%s,%s,%s,%s,%s)
+                INSERT INTO lineups
+                    (match_id, team_id, player_id, shirt_number, position, minutes)
+                VALUES (%s,%s,%s,%s,%s,%s)
                 ON CONFLICT (match_id, player_id) DO UPDATE
                     SET team_id = EXCLUDED.team_id,
                         shirt_number = EXCLUDED.shirt_number,
-                        position = EXCLUDED.position
+                        position = EXCLUDED.position,
+                        minutes = EXCLUDED.minutes
                 """,
                 (
                     match_id,
@@ -165,6 +195,7 @@ def load_lineups(cur, match_id: int, lineups: list[dict]) -> int:
                     player["player_id"],
                     player.get("jersey_number"),
                     position,
+                    minutes_played(positions, match_end_minute),
                 ),
             )
             count += 1
@@ -337,7 +368,10 @@ def load_match(match: dict) -> dict[str, int]:
             )
             upsert_match(cur, match)
             upsert_players_from_events(cur, events)
-            lineup_count = load_lineups(cur, match_id, lineups)
+            match_end_minute = max(
+                (e.get("minute") or 0) for e in events if (e.get("period") or 0) <= 4
+            )
+            lineup_count = load_lineups(cur, match_id, lineups, match_end_minute)
             event_count = load_events(cur, match_id, events)
             shot_count = load_shots(cur, match_id, events)
             pass_count = load_passes(cur, match_id, events)

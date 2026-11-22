@@ -1,0 +1,4 @@
+player_name,player_id,match_id,minute,distance,angle,body_part,technique,play_pattern,under_pressure,is_goal,pred_xg,statsbomb_xg
+Bruno Miguel Borges Fernandes,5204,3857270,53,32.703516630478745,8.890613062470566,Right Foot,Normal,Regular Play,False,1,0.01786654208289433,0.0077694156
+Rafael Alexandre Conceição Leão,18360,3869254,91,23.661994844053197,12.441999538664758,Right Foot,Normal,From Free Kick,True,1,0.02239423701158218,0.010257767
+Philip Foden,4354,3857261,76,3.9319206502675055,90.99155872105769,Left Foot,Half Volley,From Counter,False,0,0.8160274572361237,0.6100251

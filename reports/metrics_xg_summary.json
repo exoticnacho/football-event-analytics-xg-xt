@@ -1,0 +1,27 @@
+{
+  "n_shots_laliga": 839,
+  "n_shots_worldcup": 1453,
+  "cutoff_kronologis": "2021-04-22 00:00:00",
+  "log_loss": {
+    "logistic": {
+      "kronologis": 0.40285587893779523,
+      "acak": 0.2535713854758431,
+      "world_cup": 0.2866986658856634
+    },
+    "lightgbm": {
+      "kronologis": 0.5477847558376536,
+      "acak": 0.2957520899030125,
+      "world_cup": 0.3343569741010605
+    },
+    "baseline_liga": {
+      "kronologis": 0.4314348398558151,
+      "acak": 0.35070882513756524,
+      "world_cup": 0.3606641476879018
+    },
+    "baseline_zona": {
+      "kronologis": 0.4294217282612955,
+      "acak": 0.3430314994816407,
+      "world_cup": 0.3386931703018148
+    }
+  }
+}

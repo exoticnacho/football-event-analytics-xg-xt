@@ -39,8 +39,12 @@ CREATE TABLE IF NOT EXISTS lineups (
     player_id    INTEGER NOT NULL REFERENCES players(player_id),
     shirt_number INTEGER,
     position     TEXT,
+    minutes      INTEGER,
     PRIMARY KEY (match_id, player_id)
 );
+
+-- Migrasi idempoten untuk database yang dibuat sebelum kolom minutes ada.
+ALTER TABLE lineups ADD COLUMN IF NOT EXISTS minutes INTEGER;
 
 CREATE TABLE IF NOT EXISTS events (
     event_uuid        TEXT PRIMARY KEY,

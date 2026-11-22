@@ -1,16 +1,19 @@
-# Versi akan dipin setelah instalasi pertama berhasil (pip freeze).
+# Diuji di Windows 11, Python 3.13.2, PostgreSQL 17.
 # Tidak perlu PyTorch / CUDA untuk project ini.
-pandas
-numpy
-statsbombpy
-sqlalchemy
-psycopg2-binary
-python-dotenv
-scikit-learn
-lightgbm
-matplotlib
-fastapi
-uvicorn[standard]
-streamlit
-mlflow
-pytest
+
+pandas==3.0.1
+numpy==2.2.3
+SQLAlchemy==2.1.9
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+scikit-learn==1.7.2
+lightgbm==4.6.0
+joblib==1.5.2
+matplotlib==3.10.1
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+streamlit==1.67.0
+pytest==9.2.0
+
+# Opsional (G2): MLflow belum dipakai di implementasi ini.
+# mlflow==3.5.0
